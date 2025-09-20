@@ -1,7 +1,10 @@
 import { CiShoppingCart } from "react-icons/ci";
 import { NavLink } from "react-router-dom";
-
+import { Link } from "react-router-dom";
+import { myCart } from "../contexts/ProductContexts";
+import { useContext } from "react";
 export default function Nav() {
+  const cart = useContext(myCart);
   return (
     <nav className="nav">
       <header>
@@ -30,8 +33,10 @@ export default function Nav() {
       </ul>
 
       <div className="cart-section">
-        <CiShoppingCart className="cart" />
-        <div className="cart-size"></div>
+        <Link to="/cart">
+          <CiShoppingCart className="cart" />
+        </Link>
+        {cart.length > 0 && <div className="cart-size"></div>}
       </div>
     </nav>
   );

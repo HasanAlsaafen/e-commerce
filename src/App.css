@@ -368,3 +368,7 @@
 .payment-btn {
   margin: 1em auto;
 }
+.disabled-btn {
+  background-color: gray;
+  cursor: not-allowed;
+}

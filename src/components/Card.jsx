@@ -1,7 +1,22 @@
 import Button from "../components/Button";
 import { FaCartPlus } from "react-icons/fa6";
-
-export default function Card({ title, desc, price, add, count }) {
+import { myCart } from "../contexts/ProductContexts";
+import { useContext } from "react";
+import { useState } from "react";
+export default function Card({
+  title,
+  desc,
+  price,
+  add,
+  quantity,
+  onClick,
+  onAdd,
+  onMinus,
+  onRemove,
+  id,
+}) {
+  const cart = useContext(myCart);
+  const [disable, setDisable] = useState("");
   return (
     <>
       <article className="product-card">
@@ -13,16 +28,32 @@ export default function Card({ title, desc, price, add, count }) {
         <div className="card-footer">
           {add === false ? (
             <div className="plus-minus-item">
-              <button className="minus">-</button>
-              <span>
-                {count && count} {count}
-              </span>
-              <button className="plus">+</button>
+              <button className="minus" onClick={onMinus}>
+                -
+              </button>
+              <span> {quantity}</span>
+              <button className="plus" onClick={onAdd}>
+                +
+              </button>
             </div>
           ) : (
             <div></div>
           )}
-          <Button className={add ? "add-to-cart-btn" : "remove-from-cart-btn"}>
+          <Button
+            className={
+              add
+                ? `add-to-cart-btn ${disable}`
+                : `remove-from-cart-btn ${disable}`
+            }
+            onClick={
+              add
+                ? () => {
+                    onClick();
+                    setDisable("disabled-btn");
+                  }
+                : onRemove
+            }
+          >
             {" "}
             {add ? "Add to Cart" : "Remove from cart"} {add && <FaCartPlus />}
           </Button>

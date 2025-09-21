@@ -372,3 +372,42 @@
   background-color: gray;
   cursor: not-allowed;
 }
+.dialog {
+  height: 350px;
+  width: 500px;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  right: 50%;
+  z-index: 1;
+  list-style: none;
+  top: 50%;
+  transform: translate(50%, -50%);
+  border-radius: 1em;
+  background-color: white;
+  box-shadow: 0 0 4px rgba(208, 194, 194, 0.5);
+}
+.dialog-buttons {
+  display: flex;
+  width: 70%;
+  justify-content: space-evenly;
+  flex-direction: row-reverse;
+  gap: 16px;
+}
+.dialog-form {
+  border: 1px solid rgba(208, 194, 194, 0.5);
+  padding: 16px;
+  border-radius: 1em;
+}
+.dialog-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dialog-form input {
+  padding: 8px;
+  border-radius: 1em;
+}

@@ -74,6 +74,9 @@ function reducer(cart, action) {
     case "remove-item": {
       return cart.filter((item) => item.id !== action.id);
     }
+    case "remove-all": {
+      return [];
+    }
 
     default:
       return cart;

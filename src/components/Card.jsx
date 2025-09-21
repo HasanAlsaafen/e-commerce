@@ -13,7 +13,6 @@ export default function Card({
   onAdd,
   onMinus,
   onRemove,
-  id,
 }) {
   const cart = useContext(myCart);
   const [disable, setDisable] = useState("");
